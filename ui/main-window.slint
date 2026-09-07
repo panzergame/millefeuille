@@ -11,17 +11,16 @@ import { MainScreen } from "screens/main.slint";
 import { RetryOpenScreen } from "screens/retry-open.slint";
 
 export component MainWindow inherits Window {
+    failed-open-camera: true;
     in-out property <image> preview-image;
     in-out property <bool> failed_open_camera;
     callback retry_open_camera;
     callback quit;
 
-    retry_screen := RetryOpenScreen {
-        visible: failed_open_camera;
+    if (failed_open_camera): RetryOpenScreen {
         retry => root.retry_open_camera();
         quit => root.quit();
     }
-    MainScreen {
-        visible: !retry_screen.visible;
+    if (!failed_open_camera): MainScreen {
     }
 }

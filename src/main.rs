@@ -61,6 +61,9 @@ fn main() -> Result<(), Box<dyn Error>> {
             }
         }
     });
+    main_window.on_quit(|| {
+        slint::quit_event_loop();
+    });
 
     match open_camera() {
         Ok(camera) => show_main_screen(&main_window, Arc::new(camera))?,
